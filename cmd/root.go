@@ -42,7 +42,7 @@ func IsPretty() bool {
 }
 
 func init() {
-	rootCmd.PersistentFlags().StringVar(&baseURL, "base-url", "http://localhost:8080", "Base URL for the API")
+	rootCmd.PersistentFlags().StringVar(&baseURL, "base-url", "https://sumo-api.com", "Base URL for the API")
 	rootCmd.PersistentFlags().DurationVar(&timeout, "timeout", 30*time.Second, "Request timeout")
 	rootCmd.PersistentFlags().BoolVar(&pretty, "pretty", false, "Pretty print JSON output")
 }
