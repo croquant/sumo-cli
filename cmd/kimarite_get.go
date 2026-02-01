@@ -1,19 +1,42 @@
 package cmd
 
 import (
+	"net/url"
 	"os"
+	"strconv"
 
 	"github.com/maxime/cumo/internal/output"
 	"github.com/spf13/cobra"
 )
 
+var (
+	kimariteGetSortOrder string
+	kimariteGetLimit     int
+	kimariteGetSkip      int
+)
+
 var kimariteGetCmd = &cobra.Command{
 	Use:   "get <name>",
-	Short: "Get a winning technique by name",
+	Short: "Get matches where the specified kimarite was used",
 	Args:  cobra.ExactArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
+		path := "/api/kimarite/" + args[0]
+		params := url.Values{}
+		if kimariteGetSortOrder != "" {
+			params.Set("sortOrder", kimariteGetSortOrder)
+		}
+		if kimariteGetLimit > 0 {
+			params.Set("limit", strconv.Itoa(kimariteGetLimit))
+		}
+		if kimariteGetSkip > 0 {
+			params.Set("skip", strconv.Itoa(kimariteGetSkip))
+		}
+		if len(params) > 0 {
+			path += "?" + params.Encode()
+		}
+
 		var result any
-		if err := Client.Get("/api/kimarite/"+args[0], &result); err != nil {
+		if err := Client.Get(path, &result); err != nil {
 			if IsPretty() {
 				output.PrintErrorPretty(err)
 			} else {
@@ -31,4 +54,7 @@ var kimariteGetCmd = &cobra.Command{
 
 func init() {
 	kimariteCmd.AddCommand(kimariteGetCmd)
+	kimariteGetCmd.Flags().StringVar(&kimariteGetSortOrder, "sort-order", "", "Sort order: asc or desc (default: asc)")
+	kimariteGetCmd.Flags().IntVar(&kimariteGetLimit, "limit", 0, "Limit the number of results (max 1000)")
+	kimariteGetCmd.Flags().IntVar(&kimariteGetSkip, "skip", 0, "Number of records to skip")
 }
