@@ -3,13 +3,14 @@ package cmd
 import (
 	"net/url"
 	"os"
+	"strconv"
 
 	"github.com/maxime/cumo/internal/output"
 	"github.com/spf13/cobra"
 )
 
 var (
-	shikonasRikishiId string
+	shikonasRikishiId int
 	shikonasBashoId   string
 	shikonasSortOrder string
 )
@@ -21,8 +22,8 @@ var shikonasCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		path := "/api/shikonas"
 		params := url.Values{}
-		if shikonasRikishiId != "" {
-			params.Set("rikishiId", shikonasRikishiId)
+		if shikonasRikishiId > 0 {
+			params.Set("rikishiId", strconv.Itoa(shikonasRikishiId))
 		}
 		if shikonasBashoId != "" {
 			params.Set("bashoId", shikonasBashoId)
@@ -53,7 +54,7 @@ var shikonasCmd = &cobra.Command{
 
 func init() {
 	rootCmd.AddCommand(shikonasCmd)
-	shikonasCmd.Flags().StringVar(&shikonasRikishiId, "rikishi-id", "", "Filter by rikishi ID")
+	shikonasCmd.Flags().IntVar(&shikonasRikishiId, "rikishi-id", 0, "Filter by rikishi ID")
 	shikonasCmd.Flags().StringVar(&shikonasBashoId, "basho-id", "", "Filter by basho (YYYYMM format, e.g., 202301)")
 	shikonasCmd.Flags().StringVar(&shikonasSortOrder, "sort-order", "", "Sort order: asc or desc (default: desc)")
 }

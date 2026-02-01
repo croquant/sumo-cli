@@ -56,5 +56,5 @@ func init() {
 	rootCmd.AddCommand(ranksCmd)
 	ranksCmd.Flags().IntVar(&ranksRikishiId, "rikishi-id", 0, "Filter by rikishi ID")
 	ranksCmd.Flags().StringVar(&ranksBashoId, "basho-id", "", "Filter by basho ID (format: yyyymm, e.g. 202301)")
-	ranksCmd.Flags().StringVar(&ranksSortOrder, "sort", "desc", "Sort order: asc or desc (default: desc)")
+	ranksCmd.Flags().StringVar(&ranksSortOrder, "sort-order", "desc", "Sort order: asc or desc (default: desc)")
 }
