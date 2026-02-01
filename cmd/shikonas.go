@@ -1,19 +1,41 @@
 package cmd
 
 import (
+	"net/url"
 	"os"
 
 	"github.com/maxime/cumo/internal/output"
 	"github.com/spf13/cobra"
 )
 
+var (
+	shikonasRikishiId string
+	shikonasBashoId   string
+	shikonasSortOrder string
+)
+
 var shikonasCmd = &cobra.Command{
 	Use:   "shikonas",
-	Short: "Get all shikonas (ring names)",
+	Short: "Get shikona changes by rikishi or basho",
 	Args:  cobra.NoArgs,
 	Run: func(cmd *cobra.Command, args []string) {
+		path := "/api/shikonas"
+		params := url.Values{}
+		if shikonasRikishiId != "" {
+			params.Set("rikishiId", shikonasRikishiId)
+		}
+		if shikonasBashoId != "" {
+			params.Set("bashoId", shikonasBashoId)
+		}
+		if shikonasSortOrder != "" {
+			params.Set("sortOrder", shikonasSortOrder)
+		}
+		if len(params) > 0 {
+			path += "?" + params.Encode()
+		}
+
 		var result any
-		if err := Client.Get("/api/shikonas", &result); err != nil {
+		if err := Client.Get(path, &result); err != nil {
 			if IsPretty() {
 				output.PrintErrorPretty(err)
 			} else {
@@ -31,4 +53,7 @@ var shikonasCmd = &cobra.Command{
 
 func init() {
 	rootCmd.AddCommand(shikonasCmd)
+	shikonasCmd.Flags().StringVar(&shikonasRikishiId, "rikishi-id", "", "Filter by rikishi ID")
+	shikonasCmd.Flags().StringVar(&shikonasBashoId, "basho-id", "", "Filter by basho (YYYYMM format, e.g., 202301)")
+	shikonasCmd.Flags().StringVar(&shikonasSortOrder, "sort-order", "", "Sort order: asc or desc (default: desc)")
 }
