@@ -1,11 +1,11 @@
-# cumo kimarite get
+# sumo kimarite get
 
 Get matches where a specific winning technique was used.
 
 ## Usage
 
 ```bash
-cumo kimarite get <name> [flags]
+sumo kimarite get <name> [flags]
 ```
 
 ## Arguments
@@ -40,13 +40,13 @@ cumo kimarite get <name> [flags]
 Get matches won by oshidashi:
 
 ```bash
-cumo kimarite get oshidashi --pretty
+sumo kimarite get oshidashi --pretty
 ```
 
 Get the 100 most recent yorikiri victories:
 
 ```bash
-cumo kimarite get yorikiri --sort-order desc --limit 100 --pretty
+sumo kimarite get yorikiri --sort-order desc --limit 100 --pretty
 ```
 
 ## API Endpoint

@@ -1,11 +1,11 @@
-# cumo rikishi get
+# sumo rikishi get
 
 Get detailed information about a specific wrestler by their ID.
 
 ## Usage
 
 ```bash
-cumo rikishi get <id> [flags]
+sumo rikishi get <id> [flags]
 ```
 
 ## Arguments
@@ -27,19 +27,19 @@ cumo rikishi get <id> [flags]
 Get basic wrestler information:
 
 ```bash
-cumo rikishi get 1234 --pretty
+sumo rikishi get 1234 --pretty
 ```
 
 Get wrestler with measurement history:
 
 ```bash
-cumo rikishi get 1234 --measurements --pretty
+sumo rikishi get 1234 --measurements --pretty
 ```
 
 Get wrestler with complete history:
 
 ```bash
-cumo rikishi get 1234 --measurements --ranks --shikonas --pretty
+sumo rikishi get 1234 --measurements --ranks --shikonas --pretty
 ```
 
 ## API Endpoint

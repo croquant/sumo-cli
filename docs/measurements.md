@@ -1,11 +1,11 @@
-# cumo measurements
+# sumo measurements
 
 Query wrestler measurement records (height and weight).
 
 ## Usage
 
 ```bash
-cumo measurements [flags]
+sumo measurements [flags]
 ```
 
 ## Flags
@@ -21,25 +21,25 @@ cumo measurements [flags]
 Get all measurement records:
 
 ```bash
-cumo measurements --pretty
+sumo measurements --pretty
 ```
 
 Get measurements for a specific wrestler:
 
 ```bash
-cumo measurements --rikishi-id 1234 --pretty
+sumo measurements --rikishi-id 1234 --pretty
 ```
 
 Get measurements from a specific tournament:
 
 ```bash
-cumo measurements --basho-id 202401 --pretty
+sumo measurements --basho-id 202401 --pretty
 ```
 
 Get a wrestler's measurement history in chronological order:
 
 ```bash
-cumo measurements --rikishi-id 1234 --sort-order asc --pretty
+sumo measurements --rikishi-id 1234 --sort-order asc --pretty
 ```
 
 ## API Endpoint

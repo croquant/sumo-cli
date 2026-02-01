@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Cumo is a Go CLI for querying the Sumo API (sumo-api.com), optimized for LLM agent usage. All output is JSON with consistent `{success: bool, data/error: ...}` structure.
+Sumo CLI is a Go CLI for querying the Sumo API (sumo-api.com), optimized for LLM agent usage. All output is JSON with consistent `{success: bool, data/error: ...}` structure.
 
 ## Build Commands
 
 ```bash
-make build    # Build binary to ./cumo
+make build    # Build binary to ./sumo
 make clean    # Remove binary
-go build -o cumo .  # Direct build
+go build -o sumo .  # Direct build
 ```
 
 ## Architecture
@@ -24,7 +24,7 @@ internal/output/  # JSON formatting helpers
 
 **Command pattern**: Each `cmd/<resource>_<action>.go` file defines flags as package vars, a `cobra.Command`, and registers via `init()`. The root command sets up global flags (`--base-url`, `--timeout`, `--pretty`) and initializes the API client.
 
-**Command format**: `cumo <resource> <action> [args] [flags]`
+**Command format**: `sumo <resource> <action> [args] [flags]`
 
 Resources: `rikishi` (wrestlers), `basho` (tournaments), `kimarite` (winning techniques), plus standalone `measurements`, `ranks`, `shikonas`.
 

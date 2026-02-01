@@ -1,11 +1,11 @@
-# cumo basho torikumi
+# sumo basho torikumi
 
 Get the torikumi (match schedule) for a specific day of a tournament.
 
 ## Usage
 
 ```bash
-cumo basho torikumi <bashoId> <division> <day>
+sumo basho torikumi <bashoId> <division> <day>
 ```
 
 ## Arguments
@@ -32,13 +32,13 @@ cumo basho torikumi <bashoId> <division> <day>
 Get makuuchi matches for day 1:
 
 ```bash
-cumo basho torikumi 202401 makuuchi 1 --pretty
+sumo basho torikumi 202401 makuuchi 1 --pretty
 ```
 
 Get juryo matches for the final day:
 
 ```bash
-cumo basho torikumi 202401 juryo 15 --pretty
+sumo basho torikumi 202401 juryo 15 --pretty
 ```
 
 ## API Endpoint

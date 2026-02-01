@@ -1,11 +1,11 @@
-# cumo rikishi stats
+# sumo rikishi stats
 
 Get career statistics for a wrestler.
 
 ## Usage
 
 ```bash
-cumo rikishi stats <id>
+sumo rikishi stats <id>
 ```
 
 ## Arguments
@@ -19,7 +19,7 @@ cumo rikishi stats <id>
 Get wrestler statistics:
 
 ```bash
-cumo rikishi stats 1234 --pretty
+sumo rikishi stats 1234 --pretty
 ```
 
 ## API Endpoint

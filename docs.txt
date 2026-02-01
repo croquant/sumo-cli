@@ -1,0 +1,105 @@
+    GET /api/rikishis
+
+    Returns a subset of rikishi in the database, hard limit of 1000, use limit & skip to access all records
+
+    Query params:
+        shikonaEn: search for a rikishi by English shikona
+        heya: search by heya, full name in English, e.g. Isegahama
+        sumodbId: search by sumoDB ID, e.g. 11927 = Terunofuji
+        nskId: search by official NSK ID, e.g. 3321 = Terunofuji
+        intai: (retirement date) if missing, only active rikishi are searched. If true, retired rikishi are also searched.
+        measurements: if true, the changes in a rikishi's measurements over time will be included in the response
+        ranks: if true, the changes in a rikishi's ranks over time will be included in the response
+        shikonas: if true, the changes in a rikishi's shikonas over time will be included in the response
+        limit: how many results to return, 1000 hard limit
+        skip: skip over the number of results specified
+
+    GET /api/rikishi/:rikishiId
+
+    Returns a single rikishi by id
+
+    Query params:
+        measurements: if true, the changes in a rikishi's measurements over time will be included in the response
+        ranks: if true, the changes in a rikishi's ranks over time will be included in the response
+        shikonas: if true, the changes in a rikishi's shikonas over time will be included in the response
+
+    GET /api/rikishi/:rikishiId/stats
+
+    Returns a single rikishi's overall performance stats, more data to be added later.
+
+    GET /api/rikishi/:rikishiId/matches
+
+    Returns all matches of a rikishi. Sorted by basho, then by day, most to least recent.
+
+    Query params:
+        bashoId: filters the matches by a specific basho YYYYMM e.g. 202303
+
+    GET /api/rikishi/:rikishiId/matches/:opponentId
+
+    Returns all matches between two rikishi. Sorted by basho, then by day, most to least recent.
+
+    Query params:
+        bashoId: filters the matches by a specific basho YYYYMM e.g. 202303
+
+    GET /api/basho/:bashoId
+
+    Returns a single basho, where bashoId is in the format YYYYMM, with the yusho and sansho details for the basho.
+
+    GET /api/basho/:bashoId/banzuke/:division
+
+    Returns a single basho, where bashoId is in the format YYYYMM, and the specified division's banzuke, where the division is any of Makuuchi, Juryo, Makushita, Sandanme, Jonidan, or Jonokuchi.
+
+    GET /api/basho/:bashoId/torikumi/:division/:day
+
+    Returns a single basho, where bashoId is in the format YYYYMM, and the specified division's torikumi of a given day, where the division is any of Makuuchi, Juryo, Makushita, Sandanme, Jonidan, or Jonokuchi, and day is 1 to 15 (or up to the number of playoff matches).
+
+    GET /api/kimarite
+
+    Returns statistics on the usage of kimarite including the count of usage and the last basho and day used.
+    NOTE: the lastUsage is not gauranteed to be the actual last use on the specified day of the basho
+
+    Query params:
+        sortField: choose a field to sort by
+        sortOrder: asc | desc (default: asc)
+        limit: limit the number of responses
+        skip: skip the number of responses
+
+    GET /api/kimarite/:kimarite
+
+    Returns matches where the specified kimarite was used
+    NOTE: the sort order is by basho then day and is not guaranteed to be the actual use order on that day.
+
+    Query params:
+        sortOrder: asc | desc (default: asc)
+        limit: limit the number of responses (hard limit of 1000)
+        skip: skip the number of responses
+
+    GET /api/measurements
+
+    Returns measurement changes by rikishi OR basho
+    NOTE: the sort order is by basho, default descending order.
+
+    Query params:
+        rikishiId: returns all of a single rikishi's measurement changes
+        bashoId: returns all of the measurements changes recorded for a single basho (format yyyymm, e.g 202301)
+        sortOrder: asc | desc (default: desc)
+
+    GET /api/ranks
+
+    Returns rank changes by rikishi OR basho
+    NOTE: the sort order is by basho, default descending order.
+
+    Query params:
+        rikishiId: returns all of a single rikishi's rank changes
+        bashoId: returns all of the rank changes recorded for a single basho (format yyyymm, e.g 202301)
+        sortOrder: asc | desc (default: desc)
+
+    GET /api/shikonas
+
+    Returns shikona changes by rikishi OR basho
+    NOTE: the sort order is by basho, default descending order.
+
+    Query params:
+        rikishiId: returns all of a single rikishi's shikona changes
+        bashoId: returns all of the shikona changes recorded for a single basho (format yyyymm, e.g 202301)
+        sortOrder: asc | desc (default: desc)

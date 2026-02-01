@@ -4,7 +4,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/maxime/cumo/internal/api"
+	"github.com/croquant/sumo-cli/internal/api"
 	"github.com/spf13/cobra"
 )
 
@@ -18,9 +18,9 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "cumo",
-	Short: "Cumo CLI - A command line interface for the Cumo API",
-	Long:  `Cumo CLI provides a command line interface for interacting with the Cumo API.`,
+	Use:   "sumo",
+	Short: "Sumo CLI - A command line interface for the Sumo API",
+	Long:  `Sumo CLI provides a command line interface for interacting with the Sumo API.`,
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {
 		Client = api.NewClient(baseURL, timeout)
 	},

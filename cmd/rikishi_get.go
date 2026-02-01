@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"os"
 
-	"github.com/maxime/cumo/internal/output"
+	"github.com/croquant/sumo-cli/internal/output"
 	"github.com/spf13/cobra"
 )
 

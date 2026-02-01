@@ -1,11 +1,11 @@
-# cumo ranks
+# sumo ranks
 
 Query wrestler rank records.
 
 ## Usage
 
 ```bash
-cumo ranks [flags]
+sumo ranks [flags]
 ```
 
 ## Flags
@@ -21,25 +21,25 @@ cumo ranks [flags]
 Get all rank records:
 
 ```bash
-cumo ranks --pretty
+sumo ranks --pretty
 ```
 
 Get rank history for a specific wrestler:
 
 ```bash
-cumo ranks --rikishi-id 1234 --pretty
+sumo ranks --rikishi-id 1234 --pretty
 ```
 
 Get ranks from a specific tournament:
 
 ```bash
-cumo ranks --basho-id 202401 --pretty
+sumo ranks --basho-id 202401 --pretty
 ```
 
 Get a wrestler's rank progression from debut:
 
 ```bash
-cumo ranks --rikishi-id 1234 --sort-order asc --pretty
+sumo ranks --rikishi-id 1234 --sort-order asc --pretty
 ```
 
 ## API Endpoint

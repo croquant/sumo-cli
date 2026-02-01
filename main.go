@@ -1,6 +1,6 @@
 package main
 
-import "github.com/maxime/cumo/cmd"
+import "github.com/croquant/sumo-cli/cmd"
 
 func main() {
 	cmd.Execute()

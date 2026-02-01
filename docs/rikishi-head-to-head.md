@@ -1,11 +1,11 @@
-# cumo rikishi head-to-head
+# sumo rikishi head-to-head
 
 Get the head-to-head match record between two wrestlers.
 
 ## Usage
 
 ```bash
-cumo rikishi head-to-head <id> <opponentId> [flags]
+sumo rikishi head-to-head <id> <opponentId> [flags]
 ```
 
 ## Arguments
@@ -26,13 +26,13 @@ cumo rikishi head-to-head <id> <opponentId> [flags]
 Get all head-to-head matches between two wrestlers:
 
 ```bash
-cumo rikishi head-to-head 1234 5678 --pretty
+sumo rikishi head-to-head 1234 5678 --pretty
 ```
 
 Get head-to-head from a specific tournament:
 
 ```bash
-cumo rikishi head-to-head 1234 5678 --basho-id 202401 --pretty
+sumo rikishi head-to-head 1234 5678 --basho-id 202401 --pretty
 ```
 
 ## API Endpoint

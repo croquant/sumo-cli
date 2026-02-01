@@ -1,11 +1,11 @@
-# cumo shikonas
+# sumo shikonas
 
 Query shikona (ring name) records.
 
 ## Usage
 
 ```bash
-cumo shikonas [flags]
+sumo shikonas [flags]
 ```
 
 ## Flags
@@ -25,25 +25,25 @@ A shikona is a wrestler's professional ring name. Wrestlers often change their s
 Get all shikona records:
 
 ```bash
-cumo shikonas --pretty
+sumo shikonas --pretty
 ```
 
 Get shikona history for a specific wrestler:
 
 ```bash
-cumo shikonas --rikishi-id 1234 --pretty
+sumo shikonas --rikishi-id 1234 --pretty
 ```
 
 Get shikona changes from a specific tournament:
 
 ```bash
-cumo shikonas --basho-id 202401 --pretty
+sumo shikonas --basho-id 202401 --pretty
 ```
 
 Get a wrestler's name history in chronological order:
 
 ```bash
-cumo shikonas --rikishi-id 1234 --sort-order asc --pretty
+sumo shikonas --rikishi-id 1234 --sort-order asc --pretty
 ```
 
 ## API Endpoint

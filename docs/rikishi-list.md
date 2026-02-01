@@ -1,11 +1,11 @@
-# cumo rikishi list
+# sumo rikishi list
 
 List wrestlers with filtering and pagination options.
 
 ## Usage
 
 ```bash
-cumo rikishi list [flags]
+sumo rikishi list [flags]
 ```
 
 ## Flags
@@ -28,32 +28,32 @@ cumo rikishi list [flags]
 List the first 10 wrestlers:
 
 ```bash
-cumo rikishi list --limit 10 --pretty
+sumo rikishi list --limit 10 --pretty
 ```
 
 Find wrestlers from a specific stable:
 
 ```bash
-cumo rikishi list --heya "Tatsutaryu" --pretty
+sumo rikishi list --heya "Tatsutaryu" --pretty
 ```
 
 Search by shikona:
 
 ```bash
-cumo rikishi list --shikona "Terunofuji" --pretty
+sumo rikishi list --shikona "Terunofuji" --pretty
 ```
 
 Include retired wrestlers with their full history:
 
 ```bash
-cumo rikishi list --intai --measurements --ranks --shikonas --pretty
+sumo rikishi list --intai --measurements --ranks --shikonas --pretty
 ```
 
 Paginate through results:
 
 ```bash
-cumo rikishi list --limit 100 --skip 0 --pretty   # First page
-cumo rikishi list --limit 100 --skip 100 --pretty # Second page
+sumo rikishi list --limit 100 --skip 0 --pretty   # First page
+sumo rikishi list --limit 100 --skip 100 --pretty # Second page
 ```
 
 ## API Endpoint

@@ -1,11 +1,11 @@
-# cumo basho banzuke
+# sumo basho banzuke
 
 Get the banzuke (ranking table) for a tournament division.
 
 ## Usage
 
 ```bash
-cumo basho banzuke <bashoId> <division>
+sumo basho banzuke <bashoId> <division>
 ```
 
 ## Arguments
@@ -31,13 +31,13 @@ cumo basho banzuke <bashoId> <division>
 Get makuuchi banzuke for January 2024:
 
 ```bash
-cumo basho banzuke 202401 makuuchi --pretty
+sumo basho banzuke 202401 makuuchi --pretty
 ```
 
 Get juryo banzuke:
 
 ```bash
-cumo basho banzuke 202401 juryo --pretty
+sumo basho banzuke 202401 juryo --pretty
 ```
 
 ## API Endpoint

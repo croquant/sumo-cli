@@ -1,4 +1,4 @@
-module github.com/maxime/cumo
+module github.com/croquant/sumo-cli
 
 go 1.21
 

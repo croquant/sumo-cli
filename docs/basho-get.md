@@ -1,11 +1,11 @@
-# cumo basho get
+# sumo basho get
 
 Get information about a tournament.
 
 ## Usage
 
 ```bash
-cumo basho get <bashoId>
+sumo basho get <bashoId>
 ```
 
 ## Arguments
@@ -32,13 +32,13 @@ Tournaments are identified by year and month in `YYYYMM` format:
 Get the January 2024 tournament:
 
 ```bash
-cumo basho get 202401 --pretty
+sumo basho get 202401 --pretty
 ```
 
 Get the November 2023 tournament:
 
 ```bash
-cumo basho get 202311 --pretty
+sumo basho get 202311 --pretty
 ```
 
 ## API Endpoint

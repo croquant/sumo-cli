@@ -1,11 +1,11 @@
-# cumo rikishi matches
+# sumo rikishi matches
 
 Get the match history for a wrestler.
 
 ## Usage
 
 ```bash
-cumo rikishi matches <id> [flags]
+sumo rikishi matches <id> [flags]
 ```
 
 ## Arguments
@@ -25,13 +25,13 @@ cumo rikishi matches <id> [flags]
 Get all matches for a wrestler:
 
 ```bash
-cumo rikishi matches 1234 --pretty
+sumo rikishi matches 1234 --pretty
 ```
 
 Get matches from a specific tournament:
 
 ```bash
-cumo rikishi matches 1234 --basho-id 202401 --pretty
+sumo rikishi matches 1234 --basho-id 202401 --pretty
 ```
 
 ## API Endpoint
